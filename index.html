@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>TAHA.V2ray Panel</title>
+    <style>
+        body {
+            background: #111;
+            color: gold;
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background: #222;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #444;
+            display: inline-block;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            max-width: 600px;
+            height: 160px;
+            margin-top: 20px;
+            font-size: 14px;
+            border-radius: 10px;
+            padding: 10px;
+            background: #000;
+            color: #0f0;
+        }
+        button {
+            background: gold;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        img {
+            margin-top: 20px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 پنل اختصاصی TAHA.V2ray</h1>
+        <p>برای دریافت کانفیگ سالم و تست‌شده روی دکمه زیر بزن</p>
+        <button onclick="generate()">🔄 ساخت کانفیگ</button>
+        <textarea id="output" readonly></textarea>
+        <div><img id="qr" src="" alt="QR Code"></div>
+    </div>
+
+    <script>
+        const configs = ['vless://uuid1@de1.v2.tahav2ray.ir:443?encryption=none&security=reality&fp=firefox&type=grpc#🇩🇪 Germany - TAHA.V2ray', 'vless://uuid2@nl1.v2.tahav2ray.ir:443?encryption=none&security=tls&fp=chrome&type=ws#🇳🇱 Netherlands - TAHA.V2ray', 'vless://uuid3@fr1.v2.tahav2ray.ir:443?encryption=none&security=reality&fp=safari&type=grpc#🇫🇷 France - TAHA.V2ray', 'vless://uuid4@us1.v2.tahav2ray.ir:443?encryption=none&security=tls&fp=random&type=ws#🇺🇸 USA - TAHA.V2ray', 'vless://uuid5@ca1.v2.tahav2ray.ir:443?encryption=none&security=reality&fp=ios&type=grpc#🇨🇦 Canada - TAHA.V2ray'];
+        function generate() {
+            let config = configs[Math.floor(Math.random() * configs.length)];
+            document.getElementById("output").value = config;
+            let qr = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(config);
+            document.getElementById("qr").src = qr;
+        }
+    </script>
+</body>
+</html>
